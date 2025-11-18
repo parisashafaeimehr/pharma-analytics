@@ -1,0 +1,590 @@
+USE [abidi_pharma_db]
+GO
+/****** Object:  Schema [hr]    Script Date: 11/18/2025 11:24:43 AM ******/
+CREATE SCHEMA [hr]
+GO
+/****** Object:  Schema [procurement]    Script Date: 11/18/2025 11:24:43 AM ******/
+CREATE SCHEMA [procurement]
+GO
+/****** Object:  Schema [production]    Script Date: 11/18/2025 11:24:43 AM ******/
+CREATE SCHEMA [production]
+GO
+/****** Object:  Schema [reference]    Script Date: 11/18/2025 11:24:43 AM ******/
+CREATE SCHEMA [reference]
+GO
+/****** Object:  Schema [sales]    Script Date: 11/18/2025 11:24:43 AM ******/
+CREATE SCHEMA [sales]
+GO
+/****** Object:  Schema [warehouse]    Script Date: 11/18/2025 11:24:43 AM ******/
+CREATE SCHEMA [warehouse]
+GO
+/****** Object:  Table [dbo].[clinical_trials]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[clinical_trials](
+	[trial_id] [int] IDENTITY(1,1) NOT NULL,
+	[trial_number] [nvarchar](50) NULL,
+	[product_id] [int] NOT NULL,
+	[phase] [nvarchar](10) NULL,
+	[start_date] [date] NOT NULL,
+	[end_date] [date] NULL,
+	[status] [nvarchar](20) NULL,
+	[number_of_patients] [int] NULL,
+	[primary_endpoint] [nvarchar](200) NULL,
+	[result_summary] [nvarchar](500) NULL,
+	[sponsor] [nvarchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[trial_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[trial_number] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[competitors]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[competitors](
+	[competitor_id] [int] IDENTITY(1,1) NOT NULL,
+	[company_name] [nvarchar](100) NOT NULL,
+	[country] [nvarchar](50) NULL,
+	[market_share_percent] [decimal](5, 2) NULL,
+	[annual_revenue_eur] [decimal](18, 2) NULL,
+	[main_products] [nvarchar](500) NULL,
+	[last_updated] [date] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[competitor_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[departments]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[departments](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[subsidiary_id] [int] NULL,
+	[name] [nvarchar](100) NOT NULL,
+	[description] [nvarchar](max) NULL,
+	[manager_name] [nvarchar](100) NULL,
+	[manager_experience_years] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[distribution_cities]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[distribution_cities](
+	[city_id] [int] IDENTITY(1,1) NOT NULL,
+	[city_name] [nvarchar](50) NOT NULL,
+	[region] [nvarchar](50) NULL,
+	[is_active] [bit] NULL,
+	[coverage_type] [nvarchar](50) NULL,
+	[pharmacies_count] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[city_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[city_name] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[employees]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[employees](
+	[employee_id] [int] IDENTITY(1,1) NOT NULL,
+	[department_id] [int] NOT NULL,
+	[first_name] [nvarchar](50) NOT NULL,
+	[last_name] [nvarchar](80) NOT NULL,
+	[position] [nvarchar](50) NULL,
+	[hire_date] [date] NOT NULL,
+	[termination_date] [date] NULL,
+	[salary] [decimal](18, 0) NULL,
+	[phone] [nvarchar](20) NULL,
+	[is_active] [bit] NULL,
+	[birth_date] [date] NULL,
+	[department] [nvarchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[employee_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[inventory]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[inventory](
+	[inventory_id] [int] IDENTITY(1,1) NOT NULL,
+	[material_id] [int] NULL,
+	[po_number] [nvarchar](50) NULL,
+	[receipt_batch_number] [nvarchar](50) NULL,
+	[product_id] [int] NULL,
+	[production_batch_number] [nvarchar](50) NULL,
+	[quantity_available] [decimal](12, 3) NOT NULL,
+	[location] [nvarchar](50) NOT NULL,
+	[last_updated] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[inventory_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[material_receipts]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[material_receipts](
+	[receipt_id] [int] IDENTITY(1,1) NOT NULL,
+	[po_number] [nvarchar](50) NOT NULL,
+	[material_id] [int] NOT NULL,
+	[received_qty] [decimal](12, 3) NULL,
+	[received_date] [date] NULL,
+	[batch_number] [nvarchar](50) NULL,
+	[status] [nvarchar](20) NULL,
+	[qc_report] [nvarchar](200) NULL,
+	[inspector_name] [nvarchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[receipt_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[batch_number] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[materials]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[materials](
+	[material_id] [int] IDENTITY(1,1) NOT NULL,
+	[material_code] [nvarchar](50) NULL,
+	[material_name] [nvarchar](150) NULL,
+	[unit] [nvarchar](20) NULL,
+	[category] [nvarchar](50) NULL,
+	[min_stock_level] [int] NULL,
+	[description] [nvarchar](max) NULL,
+	[supplier_country] [nvarchar](50) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[material_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[material_code] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[orders]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[orders](
+	[order_id] [int] IDENTITY(1,1) NOT NULL,
+	[order_number] [nvarchar](50) NOT NULL,
+	[product_id] [int] NOT NULL,
+	[city_id] [int] NOT NULL,
+	[batch_number] [nvarchar](50) NULL,
+	[order_qty] [decimal](12, 3) NOT NULL,
+	[order_date] [date] NOT NULL,
+	[delivery_date] [date] NULL,
+	[status] [nvarchar](20) NULL,
+	[customer_name] [nvarchar](100) NULL,
+	[customer_phone] [nvarchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[order_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[order_number] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[pharmacovigilance_reports]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[pharmacovigilance_reports](
+	[report_id] [int] IDENTITY(1,1) NOT NULL,
+	[report_number] [nvarchar](50) NULL,
+	[product_id] [int] NOT NULL,
+	[batch_number] [nvarchar](50) NULL,
+	[report_date] [date] NOT NULL,
+	[patient_age] [int] NULL,
+	[patient_gender] [nvarchar](10) NULL,
+	[adverse_effect] [nvarchar](300) NULL,
+	[severity] [nvarchar](20) NULL,
+	[reporter_type] [nvarchar](50) NULL,
+	[city_id] [int] NULL,
+	[action_taken] [nvarchar](200) NULL,
+	[status] [nvarchar](20) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[report_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[report_number] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[production_batches]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[production_batches](
+	[batch_id] [int] IDENTITY(1,1) NOT NULL,
+	[product_id] [int] NOT NULL,
+	[batch_number] [nvarchar](50) NOT NULL,
+	[production_date] [date] NOT NULL,
+	[quantity_produced] [decimal](12, 3) NOT NULL,
+	[expiry_date] [date] NULL,
+	[status] [nvarchar](20) NULL,
+	[line_number] [nvarchar](10) NULL,
+	[supervisor_id] [int] NULL,
+	[shift] [nvarchar](10) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[batch_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[batch_number] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[products]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[products](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[subsidiary_id] [int] NULL,
+	[brand_name] [nvarchar](100) NOT NULL,
+	[generic_name] [nvarchar](150) NULL,
+	[category] [nvarchar](20) NULL,
+	[dosage_form] [nvarchar](100) NULL,
+	[therapeutic_group] [nvarchar](100) NULL,
+	[license_holder] [nvarchar](100) NULL,
+	[description] [nvarchar](max) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[purchase_orders]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[purchase_orders](
+	[po_id] [int] IDENTITY(1,1) NOT NULL,
+	[po_number] [nvarchar](50) NULL,
+	[supplier_id] [int] NULL,
+	[material_id] [int] NULL,
+	[order_qty] [decimal](12, 3) NULL,
+	[order_date] [date] NULL,
+	[status] [nvarchar](20) NULL,
+	[expected_date] [date] NULL,
+	[total_amount] [decimal](18, 2) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[po_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[po_number] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[quality_control_tests]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[quality_control_tests](
+	[test_id] [int] IDENTITY(1,1) NOT NULL,
+	[batch_number] [nvarchar](50) NOT NULL,
+	[test_type] [nvarchar](50) NOT NULL,
+	[test_date] [date] NOT NULL,
+	[result] [decimal](8, 3) NULL,
+	[lower_limit] [decimal](8, 3) NULL,
+	[upper_limit] [decimal](8, 3) NULL,
+	[status]  AS (case when [result] IS NULL then N'Pending' when [result]>=[lower_limit] AND [result]<=[upper_limit] then N'Passed' else N'Failed' end) PERSISTED NOT NULL,
+	[tester_id] [int] NULL,
+	[equipment_used] [nvarchar](100) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[test_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[sales_forecast_ai]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[sales_forecast_ai](
+	[forecast_id] [int] IDENTITY(1,1) NOT NULL,
+	[product_id] [int] NOT NULL,
+	[forecast_month] [date] NOT NULL,
+	[predicted_sales] [int] NULL,
+	[confidence_lower] [int] NULL,
+	[confidence_upper] [int] NULL,
+	[actual_sales] [int] NULL,
+	[model_version] [nvarchar](20) NULL,
+	[forecast_date] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[forecast_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[product_id] ASC,
+	[forecast_month] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[subsidiaries]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[subsidiaries](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[name] [nvarchar](100) NOT NULL,
+	[full_name] [nvarchar](150) NULL,
+	[established_year] [int] NULL,
+	[description] [nvarchar](max) NULL,
+	[activity_focus] [nvarchar](200) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[suppliers]    Script Date: 11/18/2025 11:24:43 AM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[suppliers](
+	[supplier_id] [int] IDENTITY(1,1) NOT NULL,
+	[supplier_name] [nvarchar](150) NULL,
+	[country] [nvarchar](50) NULL,
+	[contact_person] [nvarchar](100) NULL,
+	[description] [nvarchar](max) NULL,
+	[established_year] [int] NULL,
+	[website] [nvarchar](150) NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[supplier_id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[clinical_trials] ADD  DEFAULT (N'Planned') FOR [status]
+GO
+ALTER TABLE [dbo].[clinical_trials] ADD  DEFAULT (N'دکتر عبیدی') FOR [sponsor]
+GO
+ALTER TABLE [dbo].[competitors] ADD  DEFAULT (getdate()) FOR [last_updated]
+GO
+ALTER TABLE [dbo].[distribution_cities] ADD  DEFAULT ((1)) FOR [is_active]
+GO
+ALTER TABLE [dbo].[employees] ADD  DEFAULT ((1)) FOR [is_active]
+GO
+ALTER TABLE [dbo].[inventory] ADD  DEFAULT (getdate()) FOR [last_updated]
+GO
+ALTER TABLE [dbo].[orders] ADD  DEFAULT (N'Pending') FOR [status]
+GO
+ALTER TABLE [dbo].[pharmacovigilance_reports] ADD  DEFAULT (N'Reported') FOR [status]
+GO
+ALTER TABLE [dbo].[production_batches] ADD  DEFAULT (N'In Progress') FOR [status]
+GO
+ALTER TABLE [dbo].[sales_forecast_ai] ADD  DEFAULT (N'Prophet v2.1') FOR [model_version]
+GO
+ALTER TABLE [dbo].[sales_forecast_ai] ADD  DEFAULT (getdate()) FOR [forecast_date]
+GO
+ALTER TABLE [dbo].[clinical_trials]  WITH CHECK ADD  CONSTRAINT [FK_trial_product] FOREIGN KEY([product_id])
+REFERENCES [dbo].[products] ([id])
+GO
+ALTER TABLE [dbo].[clinical_trials] CHECK CONSTRAINT [FK_trial_product]
+GO
+ALTER TABLE [dbo].[departments]  WITH CHECK ADD FOREIGN KEY([subsidiary_id])
+REFERENCES [dbo].[subsidiaries] ([id])
+GO
+ALTER TABLE [dbo].[employees]  WITH CHECK ADD  CONSTRAINT [FK_employee_dept] FOREIGN KEY([department_id])
+REFERENCES [dbo].[departments] ([id])
+GO
+ALTER TABLE [dbo].[employees] CHECK CONSTRAINT [FK_employee_dept]
+GO
+ALTER TABLE [dbo].[inventory]  WITH CHECK ADD  CONSTRAINT [FK_inventory_material] FOREIGN KEY([material_id])
+REFERENCES [dbo].[materials] ([material_id])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[inventory] CHECK CONSTRAINT [FK_inventory_material]
+GO
+ALTER TABLE [dbo].[inventory]  WITH CHECK ADD  CONSTRAINT [FK_inventory_po_number] FOREIGN KEY([po_number])
+REFERENCES [dbo].[purchase_orders] ([po_number])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[inventory] CHECK CONSTRAINT [FK_inventory_po_number]
+GO
+ALTER TABLE [dbo].[inventory]  WITH CHECK ADD  CONSTRAINT [FK_inventory_product] FOREIGN KEY([product_id])
+REFERENCES [dbo].[products] ([id])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[inventory] CHECK CONSTRAINT [FK_inventory_product]
+GO
+ALTER TABLE [dbo].[inventory]  WITH CHECK ADD  CONSTRAINT [FK_inventory_production_batch] FOREIGN KEY([production_batch_number])
+REFERENCES [dbo].[production_batches] ([batch_number])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[inventory] CHECK CONSTRAINT [FK_inventory_production_batch]
+GO
+ALTER TABLE [dbo].[inventory]  WITH CHECK ADD  CONSTRAINT [FK_inventory_receipt_batch] FOREIGN KEY([receipt_batch_number])
+REFERENCES [dbo].[material_receipts] ([batch_number])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[inventory] CHECK CONSTRAINT [FK_inventory_receipt_batch]
+GO
+ALTER TABLE [dbo].[material_receipts]  WITH CHECK ADD  CONSTRAINT [FK_receipt_material] FOREIGN KEY([material_id])
+REFERENCES [dbo].[materials] ([material_id])
+GO
+ALTER TABLE [dbo].[material_receipts] CHECK CONSTRAINT [FK_receipt_material]
+GO
+ALTER TABLE [dbo].[material_receipts]  WITH CHECK ADD  CONSTRAINT [FK_receipt_po_number] FOREIGN KEY([po_number])
+REFERENCES [dbo].[purchase_orders] ([po_number])
+GO
+ALTER TABLE [dbo].[material_receipts] CHECK CONSTRAINT [FK_receipt_po_number]
+GO
+ALTER TABLE [dbo].[orders]  WITH CHECK ADD  CONSTRAINT [FK_order_batch] FOREIGN KEY([batch_number])
+REFERENCES [dbo].[production_batches] ([batch_number])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[orders] CHECK CONSTRAINT [FK_order_batch]
+GO
+ALTER TABLE [dbo].[orders]  WITH CHECK ADD  CONSTRAINT [FK_order_city] FOREIGN KEY([city_id])
+REFERENCES [dbo].[distribution_cities] ([city_id])
+GO
+ALTER TABLE [dbo].[orders] CHECK CONSTRAINT [FK_order_city]
+GO
+ALTER TABLE [dbo].[orders]  WITH CHECK ADD  CONSTRAINT [FK_order_product] FOREIGN KEY([product_id])
+REFERENCES [dbo].[products] ([id])
+GO
+ALTER TABLE [dbo].[orders] CHECK CONSTRAINT [FK_order_product]
+GO
+ALTER TABLE [dbo].[pharmacovigilance_reports]  WITH CHECK ADD  CONSTRAINT [FK_pv_batch] FOREIGN KEY([batch_number])
+REFERENCES [dbo].[production_batches] ([batch_number])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[pharmacovigilance_reports] CHECK CONSTRAINT [FK_pv_batch]
+GO
+ALTER TABLE [dbo].[pharmacovigilance_reports]  WITH CHECK ADD  CONSTRAINT [FK_pv_city] FOREIGN KEY([city_id])
+REFERENCES [dbo].[distribution_cities] ([city_id])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[pharmacovigilance_reports] CHECK CONSTRAINT [FK_pv_city]
+GO
+ALTER TABLE [dbo].[pharmacovigilance_reports]  WITH CHECK ADD  CONSTRAINT [FK_pv_product] FOREIGN KEY([product_id])
+REFERENCES [dbo].[products] ([id])
+GO
+ALTER TABLE [dbo].[pharmacovigilance_reports] CHECK CONSTRAINT [FK_pv_product]
+GO
+ALTER TABLE [dbo].[production_batches]  WITH CHECK ADD  CONSTRAINT [FK_batch_product] FOREIGN KEY([product_id])
+REFERENCES [dbo].[products] ([id])
+GO
+ALTER TABLE [dbo].[production_batches] CHECK CONSTRAINT [FK_batch_product]
+GO
+ALTER TABLE [dbo].[production_batches]  WITH CHECK ADD  CONSTRAINT [FK_batch_supervisor] FOREIGN KEY([supervisor_id])
+REFERENCES [dbo].[employees] ([employee_id])
+ON UPDATE SET NULL
+GO
+ALTER TABLE [dbo].[production_batches] CHECK CONSTRAINT [FK_batch_supervisor]
+GO
+ALTER TABLE [dbo].[products]  WITH CHECK ADD FOREIGN KEY([subsidiary_id])
+REFERENCES [dbo].[subsidiaries] ([id])
+GO
+ALTER TABLE [dbo].[purchase_orders]  WITH CHECK ADD FOREIGN KEY([material_id])
+REFERENCES [dbo].[materials] ([material_id])
+GO
+ALTER TABLE [dbo].[purchase_orders]  WITH CHECK ADD FOREIGN KEY([supplier_id])
+REFERENCES [dbo].[suppliers] ([supplier_id])
+GO
+ALTER TABLE [dbo].[quality_control_tests]  WITH CHECK ADD  CONSTRAINT [FK_qc_batch] FOREIGN KEY([batch_number])
+REFERENCES [dbo].[production_batches] ([batch_number])
+ON DELETE CASCADE
+GO
+ALTER TABLE [dbo].[quality_control_tests] CHECK CONSTRAINT [FK_qc_batch]
+GO
+ALTER TABLE [dbo].[quality_control_tests]  WITH CHECK ADD  CONSTRAINT [FK_qc_tester] FOREIGN KEY([tester_id])
+REFERENCES [dbo].[employees] ([employee_id])
+ON DELETE SET NULL
+GO
+ALTER TABLE [dbo].[quality_control_tests] CHECK CONSTRAINT [FK_qc_tester]
+GO
+ALTER TABLE [dbo].[sales_forecast_ai]  WITH CHECK ADD  CONSTRAINT [FK_forecast_product] FOREIGN KEY([product_id])
+REFERENCES [dbo].[products] ([id])
+GO
+ALTER TABLE [dbo].[sales_forecast_ai] CHECK CONSTRAINT [FK_forecast_product]
+GO
+ALTER TABLE [dbo].[clinical_trials]  WITH CHECK ADD CHECK  (([number_of_patients]>(0)))
+GO
+ALTER TABLE [dbo].[clinical_trials]  WITH CHECK ADD CHECK  (([phase]=N'Phase IV' OR [phase]=N'Phase III' OR [phase]=N'Phase II' OR [phase]=N'Phase I'))
+GO
+ALTER TABLE [dbo].[clinical_trials]  WITH CHECK ADD CHECK  (([status]=N'Terminated' OR [status]=N'Completed' OR [status]=N'Active' OR [status]=N'Planned'))
+GO
+ALTER TABLE [dbo].[competitors]  WITH CHECK ADD CHECK  (([market_share_percent]>=(0) AND [market_share_percent]<=(100)))
+GO
+ALTER TABLE [dbo].[inventory]  WITH CHECK ADD CHECK  (([quantity_available]>=(0)))
+GO
+ALTER TABLE [dbo].[inventory]  WITH CHECK ADD  CONSTRAINT [CK_inventory_type] CHECK  (([material_id] IS NOT NULL AND [product_id] IS NULL AND [receipt_batch_number] IS NOT NULL OR [material_id] IS NULL AND [product_id] IS NOT NULL AND [production_batch_number] IS NOT NULL))
+GO
+ALTER TABLE [dbo].[inventory] CHECK CONSTRAINT [CK_inventory_type]
+GO
+ALTER TABLE [dbo].[material_receipts]  WITH CHECK ADD CHECK  (([status]=N'Cancelled' OR [status]=N'QC Failed' OR [status]=N'QC Passed' OR [status]=N'Partial' OR [status]=N'Received' OR [status]=N'Pending'))
+GO
+ALTER TABLE [dbo].[orders]  WITH CHECK ADD CHECK  (([status]=N'Cancelled' OR [status]=N'Delivered' OR [status]=N'Shipped' OR [status]=N'Processing' OR [status]=N'Pending'))
+GO
+ALTER TABLE [dbo].[pharmacovigilance_reports]  WITH CHECK ADD CHECK  (([patient_age]>=(0) AND [patient_age]<=(120)))
+GO
+ALTER TABLE [dbo].[pharmacovigilance_reports]  WITH CHECK ADD CHECK  (([patient_gender]=N'Other' OR [patient_gender]=N'Female' OR [patient_gender]=N'Male'))
+GO
+ALTER TABLE [dbo].[pharmacovigilance_reports]  WITH CHECK ADD CHECK  (([severity]=N'Fatal' OR [severity]=N'Severe' OR [severity]=N'Moderate' OR [severity]=N'Mild'))
+GO
+ALTER TABLE [dbo].[pharmacovigilance_reports]  WITH CHECK ADD CHECK  (([status]=N'Closed' OR [status]=N'Investigated' OR [status]=N'Reported'))
+GO
+ALTER TABLE [dbo].[production_batches]  WITH CHECK ADD CHECK  (([shift]=N'Night' OR [shift]=N'Evening' OR [shift]=N'Morning'))
+GO
+ALTER TABLE [dbo].[production_batches]  WITH CHECK ADD CHECK  (([status]=N'Released' OR [status]=N'Rejected' OR [status]=N'Completed' OR [status]=N'In Progress'))
+GO
+ALTER TABLE [dbo].[products]  WITH CHECK ADD CHECK  (([category]=N'مکمل' OR [category]=N'بهداشتی' OR [category]=N'دارویی'))
+GO
