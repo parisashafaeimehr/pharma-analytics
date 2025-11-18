@@ -1,3 +1,29 @@
+# Abidi Pharma Database - Data Dictionary & Analytics
+
+This repository contains a **mock database for the fictional pharmaceutical company Abidi Pharma**, which I personally created. The primary purpose is for **learning, data analysis, and dashboard creation**. The data is not real and is suitable for **practicing SQL, data analysis, and visualization using Power BI, Tableau, or Python**.
+
+### Objectives:
+
+* Understand the structure of a complete pharmaceutical database
+* Learn the relationships between different tables
+* Practice data analysis and creating management dashboards
+* Generate performance and sales reports
+
+### Content:
+
+This data dictionary includes **17 main tables**, listing only **table names and columns** for clarity and compactness.
+
+### Usage:
+
+You can use this repository to:
+
+* Explore table relationships and database schema
+* Write SQL queries to retrieve, aggregate, and analyze data
+* Build interactive dashboards to visualize metrics such as sales, inventory, clinical trials progress, and quality control
+* Test data transformation, reporting, and predictive analytics workflows
+
+This repository is ideal for students, analysts, and developers looking to **gain hands-on experience with a realistic pharmaceutical dataset** without the need for real sensitive data.
+
 | Table                     | Columns                                                                                                                                                              |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | clinical_trials           | trial_id, trial_number, product_id, phase, start_date, end_date, status, number_of_patients, primary_endpoint, result_summary, sponsor                               |
